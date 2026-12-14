@@ -661,8 +661,9 @@ var HEAT = {
     });
   });
   el.innerHTML=html;
+  var st=document.createElement('style'); st.textContent='@keyframes hotPulse{0%,100%{box-shadow:0 0 0 0 rgba(168,48,190,.65);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(168,48,190,0);transform:scale(1.06);filter:brightness(1.2)}} #heat:not(.seen) .cell.hot{animation:hotPulse 1.3s ease-in-out infinite;position:relative;z-index:1} @media (prefers-reduced-motion:reduce){#heat .cell.hot{animation:none!important}}'; document.head.appendChild(st);
   el.addEventListener('click', function(e){
-    var b=e.target.closest('.cell'); if(!b||b.disabled) return;
+    var b=e.target.closest('.cell'); if(!b||b.disabled) return; el.classList.add('seen');
     Array.prototype.forEach.call(el.querySelectorAll('.cell'), function(x){x.setAttribute('aria-pressed','false');});
     b.setAttribute('aria-pressed','true');
     var key=b.getAttribute('data-k'), k=key.split('-'), i=+k[0], j=+k[1], v=HEAT.v[i][j], qs=HEAT.q[key]||[];
