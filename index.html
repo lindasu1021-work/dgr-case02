@@ -593,7 +593,23 @@ function addPts(v){ state.pts += v; refresh(); }
 (function(){
   var r=document.getElementById('rng'), a=document.getElementById('after'), h=document.getElementById('hdl');
   function set(){ a.style.clipPath='inset(0 0 0 '+r.value+'%)'; h.style.left=r.value+'%'; }
-  r.addEventListener('input', set); set();
+  var touched=false, played=false, end=+r.value||6;
+  r.addEventListener('input', function(){ touched=true; set(); });
+  r.addEventListener('pointerdown', function(){ touched=true; });
+  r.value=100; set();
+  function play(){
+    if(played) return; played=true;
+    var t0=null, dur=1600;
+    setTimeout(function(){ requestAnimationFrame(function step(t){
+      if(touched) return; if(!t0) t0=t;
+      var p=Math.min((t-t0)/dur,1), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      r.value=100-(100-end)*e; set();
+      if(p<1) requestAnimationFrame(step);
+    }); }, 700);
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en,o){ if(en[0].isIntersecting){ play(); o.disconnect(); } },{threshold:.5}).observe(document.getElementById('cmp'));
+  } else play();
 })();
 
 /* 2 pains */
