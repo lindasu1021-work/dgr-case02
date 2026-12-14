@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>200 則客訴，5 分鐘變週報｜暖日客服週報 Agent 教案</title>
+<style>
+:root{--violet:#6340EE;--magenta:#A621B2;--coral:#E95533;--sky:#608BEE;--periwinkle:#7272EE;--lilac:#B69DF6;--haze:#99A2EB;--ink:#191834;--slate:#4A4868;--muted:#8A88A3;--line:#E6E4F0;--paper:#FAF9FC;--white:#FFFFFF;--tint:#F3F0FD;--shadow:0 8px 32px rgba(99,64,238,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,'PingFang TC','Noto Sans TC',sans-serif;font-size:15px;line-height:1.7}
+.wrap{max-width:1200px;width:100%;margin:0 auto;padding:0 clamp(16px,4vw,48px) 80px}
+html,body{overflow-x:hidden}
+h1,h2,h3,p,.hint,b{word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+img,svg{max-width:100%}
+.display{font-family:Montserrat,-apple-system,'PingFang TC',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0}
+.mono{font-family:'JetBrains Mono','SF Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:var(--slate);text-transform:uppercase}
+.card{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:8px 16px;font:inherit;font-weight:500;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--haze)}
+.btn-primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.hint{font-size:13px;color:var(--slate)}
+section{padding-top:56px}
+.sec-head{display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
+.sec-head .n{font-family:Montserrat,sans-serif;font-weight:700;color:var(--violet);font-size:24px}
+.sec-head h2{font-size:24px;margin:0}
+/* progress bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(250,249,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.track{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--violet);border-radius:999px;transition:width .4s}
+.pts{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet);white-space:nowrap}
+/* hero */
+.hero{padding-top:48px}
+.gbar{height:4px;border-radius:999px;background:linear-gradient(90deg,#6340EE,#A621B2,#E95533);width:120px;margin-bottom:24px}
+.big{display:flex;align-items:center;gap:24px;margin:24px 0}
+.big .v{font-family:Montserrat,sans-serif;font-weight:700;font-size:48px;line-height:1}
+.big .from{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
+.big .to{color:var(--violet)}
+.compare{position:relative;height:220px;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);user-select:none}
+.compare .pane{position:absolute;inset:0;padding:20px}
+.before{background:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate);line-height:1.8;white-space:pre;overflow:hidden}
+.after{background:var(--tint);clip-path:inset(0 0 0 50%)}
+.after .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.after .k{background:#fff;border-radius:12px;padding:10px}
+.after .k b{display:block;font-family:Montserrat,sans-serif;font-size:22px}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600}
+.tag-a{background:#fff;color:var(--magenta);border:1px solid var(--magenta)}
+.tag-v{background:var(--tint);color:var(--violet)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--violet)}
+.handle::after{content:"";position:absolute;top:50%;left:-13px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(99,64,238,.2)}
+.compare input{position:absolute;inset:0;width:100%;opacity:0;cursor:ew-resize}
+.lbl{position:absolute;top:12px;font-size:11px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--ink);color:#fff}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain h3{margin:8px 0 4px;font-size:16px}
+.pain .btn{margin-top:12px;font-size:13px}
+.pain .btn[aria-pressed="true"]{border-color:var(--violet);color:var(--violet);background:var(--tint)}
+/* report preview */
+.heat{display:grid;grid-template-columns:110px repeat(4,1fr);gap:4px;font-size:12px}
+.heat .h{color:var(--slate);text-align:center;padding:4px}
+.heat .r{color:var(--slate);padding:8px 0}
+.cell{border:0;border-radius:8px;padding:10px 0;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.cell.hot{background:var(--magenta);color:#fff}
+.cell[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.detail{margin-top:16px;background:var(--paper);border-radius:16px;padding:16px;min-height:64px}
+.detail .q{border-left:3px solid var(--haze);padding:4px 12px;margin:6px 0;font-size:14px}
+/* blocks */
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.block{text-align:left;cursor:pointer;border:1px solid transparent}
+.block[aria-expanded="true"]{border-color:var(--violet)}
+.block .ic{width:36px;height:36px;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--violet);font-weight:700;font-family:Montserrat,sans-serif}
+.block h3{margin:12px 0 4px}
+.blockinfo{margin-top:16px}
+/* lab */
+.labinfo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.labinfo div{background:var(--white);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.labinfo b{display:block;font-size:16px}
+.task{margin-bottom:16px;border:1px solid transparent}
+.task.done{border-color:var(--violet)}
+.task-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.task-h h3{margin:0;font-size:18px}
+.time{font-size:12px;color:var(--slate);white-space:nowrap}
+.row{display:flex;gap:12px;margin-top:14px}
+.row .lab{flex:0 0 72px;font-size:12px;font-weight:600;color:var(--violet);padding-top:2px}
+.code{position:relative;background:var(--ink);color:#EDEBF7;border-radius:16px;padding:16px 16px 16px 16px;font-family:'JetBrains Mono','SF Mono',monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;flex:1}
+.copy{position:absolute;top:10px;right:10px;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font-family:inherit}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 16px;background:var(--tint);border-radius:12px;cursor:pointer;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--violet)}
+.sol{margin-top:10px;font-size:14px}
+.sol summary{cursor:pointer;color:var(--slate);font-size:13px}
+.sol .shot{margin-top:8px;background:var(--paper);border:1px dashed var(--haze);border-radius:12px;padding:16px;color:var(--slate);font-size:13px}
+/* quiz */
+.q-card{margin-bottom:16px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.opt[aria-pressed="true"].ok{background:var(--tint);border-color:var(--violet);color:var(--violet)}
+.opt[aria-pressed="true"].no{border-color:var(--magenta);color:var(--magenta)}
+.ans{margin-top:12px;font-size:14px;color:var(--slate)}
+/* industry */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border-radius:999px;padding:6px 14px;border:1px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--slate);font-weight:500;border-bottom:1px solid var(--line);padding:8px}
+td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
+.same{color:var(--muted)}
+.chg{color:var(--violet);font-weight:600}
+/* cta */
+.cta{text-align:center;padding:40px 24px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;text-align:left}
+.lv{background:var(--paper);border-radius:16px;padding:16px}
+.lv .mono{color:var(--violet)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.next{margin-top:16px;font-size:13px;color:var(--violet);font-weight:500}
+
+/* excel before */
+.before{padding:0!important;font-family:inherit!important;white-space:normal!important;background:#fff}
+.xl{width:100%;border-collapse:collapse;font-size:11.5px;color:var(--ink);table-layout:fixed}
+.xl th,.xl td{border:1px solid #DADCE0;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;font-weight:400}
+.xl thead th{background:#F1F3F4;color:#5F6368;text-align:center;font-size:10.5px}
+.xl .hd td{background:#F8F9FA;font-weight:600}
+.xl td.rn{background:#F1F3F4;color:#5F6368;text-align:center;width:28px}
+.xl .more td{color:var(--muted);text-align:center;background:#fff}
+.after{padding-top:52px!important}
+/* glass icons */
+.gicon{width:64px;height:64px;display:block;margin-bottom:8px}
+/* heat labels */
+.heat .r small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.need{display:flex;gap:8px;align-items:flex-start;margin:10px 0 6px;padding:10px 12px;background:#fff;border-radius:12px;font-size:14px}
+.need b{color:var(--violet);white-space:nowrap}
+.msg{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.msg .av{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tint);color:var(--violet);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.msg .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(99,64,238,.06)}
+.msg .meta{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+/* flow diagram */
+.flowd{display:flex;align-items:stretch;gap:0;margin:8px 0 20px;overflow-x:auto;padding-bottom:4px}
+.fn{flex:1;min-width:120px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px;text-align:center;font-size:13px;cursor:pointer;border:1px solid transparent}
+.fn[aria-pressed="true"]{border-color:var(--violet)}
+.fn b{display:block;font-size:14px;margin-top:4px}
+.fn .mono{font-size:10px}
+.fa{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--haze);font-size:18px}
+.fend{display:flex;flex-direction:column;gap:8px;flex:1;min-width:130px}
+.fend .fn{padding:10px}
+.fn.alert{border-color:var(--magenta)}
+/* carousel */
+.lab-top{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.lab-top .track{flex:1}
+.navb{width:40px;height:40px;border-radius:50%;padding:0;justify-content:center;font-size:18px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--line);border:0;padding:0;cursor:pointer;transition:all .3s}
+.dot.on{width:24px;background:var(--violet)}
+.dot.ok{background:var(--lilac)}
+.car{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 12% 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car .task{flex:0 0 76%;scroll-snap-align:center;margin:0;position:relative;overflow:hidden;transition:transform .35s,opacity .35s;transform:scale(.92);opacity:.55}
+.car .task.cur{transform:scale(1);opacity:1}
+.car .task::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(99,64,238,.28),rgba(166,33,178,.14) 45%,transparent 70%);filter:blur(8px);pointer-events:none}
+.car .task > *{position:relative}
+.task .num{font-family:Montserrat,sans-serif;font-weight:700;font-size:40px;line-height:1;background:linear-gradient(135deg,#6340EE,#A621B2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero header */
+.hb{position:relative;margin:24px 0 0;padding:72px 24px 48px;border-radius:32px;overflow:hidden;text-align:center;
+ background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.95),transparent 45%),radial-gradient(ellipse at 85% 20%,rgba(255,255,255,.8),transparent 40%),linear-gradient(180deg,#B69DF6 0%,#99A2EB 45%,#F3F0FD 100%)}
+.hb .blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.7}
+.hb .pill{position:absolute;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--ink);box-shadow:0 8px 24px rgba(99,64,238,.18);animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.hb .orb{width:72px;height:72px;margin:0 auto 16px}
+.hb h1{font-size:clamp(32px,5vw,56px);color:var(--ink);position:relative}
+.hb .sub{max-width:520px;margin:12px auto 24px;color:var(--slate);position:relative}
+.hb .acts{display:flex;gap:12px;justify-content:center;position:relative}
+.btn-grad{background:linear-gradient(90deg,#6340EE,#7272EE);color:#fff;border:0;padding:12px 24px;font-size:15px;box-shadow:0 8px 24px rgba(99,64,238,.35)}
+.btn-ghost{background:rgba(255,255,255,.9);border:0;padding:12px 20px;font-size:15px}
+.feat{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:20px;align-items:start;margin:32px 0 8px}
+.feat .why{font-family:Montserrat,sans-serif;font-weight:700;font-size:24px;line-height:1.2}
+.feat .why span{color:var(--muted)}
+.feat .f{text-align:center}
+.feat .f svg{width:56px;height:56px;margin-bottom:8px}
+.feat .f b{display:block;font-size:15px}
+/* three features above flow */
+.blocks{gap:24px;margin-bottom:24px}
+.block{background:transparent!important;box-shadow:none!important;text-align:center!important;padding:8px!important;border:0!important}
+.block .orbi{width:112px;height:112px;display:block;margin:0 auto 12px;transition:transform .3s}
+.block:hover .orbi,.block[aria-expanded="true"] .orbi{transform:translateY(-4px) scale(1.04)}
+.block h3{font-family:Montserrat,sans-serif;font-size:26px;margin:4px 0 6px;background:linear-gradient(90deg,#6340EE,#A621B2);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* carousel */
+.carwrap{position:relative}
+.side{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(99,64,238,.22);font-size:22px;color:var(--violet);cursor:pointer}
+.side:disabled{opacity:.3;cursor:default}
+.side.l{left:4px}.side.r{right:4px}
+.car{scroll-behavior:smooth}
+.car .task{transform:none!important;transition:opacity .45s ease,box-shadow .45s ease;opacity:.45}
+.car .task.cur{opacity:1;box-shadow:0 16px 48px rgba(99,64,238,.2)}
+.dlrow{display:flex;gap:10px;flex-wrap:wrap}
+.dlrow a{text-decoration:none}
+/* quiz */
+.rule{margin-top:12px;display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:12px;padding:10px 14px;font-size:14px}
+.rule .mono{color:var(--violet)}
+.qdone{margin-top:8px;text-align:center}
+.qdone[hidden]{display:none}
+
+/* AFTER: rich report preview */
+.compare{height:clamp(340px,40vw,420px)!important}
+.after{padding:52px 20px 20px!important;background:linear-gradient(135deg,#191834 0%,#2A2160 55%,#4B2A8C 100%)!important;color:#fff}
+.after::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(166,33,178,.55),transparent 65%);filter:blur(10px)}
+.after::after{content:"";position:absolute;width:360px;height:360px;left:20%;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(99,64,238,.6),transparent 65%);filter:blur(10px)}
+.rp{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;height:100%}
+.rp .g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);border-radius:16px;padding:12px 14px;min-width:0}
+.rp .mono{color:#B69DF6!important}
+.rp .alert{border-color:rgba(233,85,51,.6);background:linear-gradient(135deg,rgba(166,33,178,.35),rgba(233,85,51,.2))}
+.rp .bigv{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1}
+.rp .sm{font-size:11px;color:#D9D4F5}
+.rp .bars div{display:flex;align-items:center;gap:6px;font-size:11px;margin:5px 0;color:#E8E5FA}
+.rp .bars i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,#6340EE,#B69DF6)}
+.rp .bars i.hot{background:linear-gradient(90deg,#A621B2,#E95533)}
+.rp .ring{width:64px;height:64px}
+.rp .span2{grid-column:span 2}
+.rp .acts{display:flex;gap:6px;flex-wrap:wrap}
+.rp .acts span{font-size:11px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px}
+.lbl{z-index:2}
+/* pain cards */
+.pain{display:flex;flex-direction:column}
+.pain p.hint{flex:1}
+.pain .btn{align-self:flex-start;margin-top:16px}
+.me .emo{font-size:16px;line-height:1}
+.me[aria-pressed="true"] .emo{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.5)}}
+/* need box */
+.need{background:var(--tint)!important}
+.msg .av{font-size:10px!important;width:32px;flex-basis:32px!important;height:32px!important}
+/* side arrows */
+.side{background:var(--violet)!important;color:#fff!important;box-shadow:0 6px 20px rgba(99,64,238,.4)!important;border:0!important}
+.side:hover:not(:disabled){background:#4F2FD6!important}
+.side:disabled{background:var(--line)!important;color:var(--muted)!important;box-shadow:none!important;opacity:1!important}
+/* unified glass icons */
+.gi{width:64px;height:64px;display:block}
+.feat .f .gi{margin:0 auto 10px}
+.block .gi{width:112px;height:112px;margin:0 auto 12px}
+.block .orbi{display:none}
+/* tablet / mobile */
+@media(max-width:1024px){.rp{grid-template-columns:1fr 1fr}.rp .span2{grid-column:span 2}.pains,.blocks{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(max-width:720px){
+ .rp{grid-template-columns:1fr 1fr;gap:8px}.rp .hide-s{display:none}
+ .compare{height:440px!important}
+ .pains,.blocks,.levels{grid-template-columns:1fr!important}
+ .feat{grid-template-columns:1fr 1fr!important}.feat .why{grid-column:span 2;text-align:center}
+ .heat{grid-template-columns:84px repeat(4,1fr)!important;font-size:11px}
+ .heat .r{font-size:11px}
+ .flowd{flex-direction:column;align-items:stretch}.fa{transform:rotate(90deg);height:24px;flex-basis:24px}.fend{flex-direction:row}
+ .car{padding:16px 4%!important}.car .task{flex-basis:92%!important}
+ .side{display:none}
+ .labinfo{grid-template-columns:1fr 1fr!important}
+ .hb{padding:48px 16px 32px}
+}
+
+/* compact heatmap */
+.heat{grid-template-columns:132px repeat(4,1fr)!important;gap:4px}
+.heat .r{padding:4px 0!important;font-size:13px;line-height:1.3;display:flex;align-items:center}
+.cell{padding:6px 0!important;min-height:34px}
+.heat .h{padding:2px!important;font-size:12px}
+.result2{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.result2 .detail{margin-top:0!important;max-height:360px;overflow:auto}
+.msg .bub{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.msg .meta{display:inline!important;margin:0!important}
+/* flow hover tooltip */
+.fn{position:relative}
+.tip{position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,6px);width:240px;background:var(--tint);border-radius:16px;box-shadow:0 12px 36px rgba(99,64,238,.22);padding:14px 16px;text-align:left;font-size:13px;line-height:1.6;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:6;border:1px solid var(--line)}
+.tip::before{content:"";position:absolute;top:-7px;left:50%;width:12px;height:12px;background:var(--tint);transform:translateX(-50%) rotate(45deg);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.tip b{display:inline!important;font-size:13px!important;margin:0!important}
+.fn .tip{font-weight:400;color:var(--ink)}
+.tip ul{margin:6px 0 0;padding-left:16px;color:var(--slate)}
+.fn:hover .tip,.fn:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.flowd{overflow:visible!important;padding-bottom:150px;margin-bottom:-130px}
+.fend .fn .tip{left:auto;right:0;transform:translate(0,6px)}
+.fend .fn:hover .tip{transform:translate(0,0)}
+.fend .fn .tip::before{left:auto;right:30px}
+/* industry */
+.indbox{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:center}
+.indicon{text-align:center}
+.indicon svg{width:120px;height:120px;transition:transform .35s}
+.indicon b{display:block;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip svg{width:22px;height:22px}
+
+/* animated CTA */
+#dl{position:relative;overflow:hidden;background:linear-gradient(90deg,#6340EE,#A621B2,#E95533,#A621B2,#6340EE);background-size:300% 100%;border:0;animation:ctaFlow 5s linear infinite,ctaPulse 2.4s ease-in-out infinite;box-shadow:0 10px 30px rgba(99,64,238,.4)}
+#dl::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:ctaShine 2.8s ease-in-out infinite}
+#dl:hover{transform:translateY(-2px) scale(1.04);animation-play-state:paused;box-shadow:0 16px 40px rgba(166,33,178,.5)}
+#dl{transition:transform .2s}
+@keyframes ctaFlow{to{background-position:300% 0}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 10px 30px rgba(99,64,238,.35),0 0 0 0 rgba(166,33,178,.45)}50%{box-shadow:0 10px 30px rgba(99,64,238,.45),0 0 0 14px rgba(166,33,178,0)}}
+@keyframes ctaShine{0%{left:-60%}55%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#dl,#dl::after{animation:none}}
+
+/* back cover */
+.cover{margin:72px calc(-1*clamp(16px,4vw,48px)) -80px;padding:72px clamp(16px,4vw,48px) 48px;background:linear-gradient(160deg,#191834 0%,#2A2160 55%,#4B2A8C 100%);color:#fff;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(166,33,178,.5),transparent 65%)}
+.cover::after{content:"";position:absolute;width:480px;height:480px;left:-160px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(99,64,238,.55),transparent 65%)}
+.cover .in{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.cover .mono{color:#B69DF6}
+.cover h2{font-size:clamp(26px,3.4vw,36px);margin:8px 0 6px}
+.cover .lead{color:#D9D4F5;margin:0 0 28px}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.nc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;cursor:pointer;transition:transform .25s,background .25s;text-align:left;color:#fff;font:inherit}
+.nc:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.nc .lvl{display:inline-block;font-size:11px;border-radius:999px;padding:2px 10px;background:rgba(182,157,246,.25);color:#E6DFFC}
+.nc b{display:block;font-size:17px;margin:10px 0 4px}
+.nc p{margin:0;color:#D9D4F5;font-size:13px}
+.nc .go{display:inline-block;margin-top:12px;color:#B69DF6;font-weight:600;font-size:13px}
+.nc.lock{opacity:.75}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cover .sub{background:#fff;color:var(--ink);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.sub .tagline{font-size:12px;color:var(--violet);font-weight:600}
+.sub b.t{font-size:19px;line-height:1.35}
+.sub ul{margin:0;padding-left:18px;color:var(--slate);font-size:13px}
+.sub .proof{font-size:12px;color:var(--muted)}
+.sform{display:flex;gap:8px;margin-top:auto}
+.sform input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+.sform input:focus{outline:2px solid var(--violet);border-color:transparent}
+.sbtn{border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:600;color:#fff;background:linear-gradient(90deg,#6340EE,#A621B2);cursor:pointer;white-space:nowrap;transition:transform .2s}
+.sbtn:hover{transform:translateY(-1px)}
+.sub.done .sform{display:none}
+.sub .ok{display:none;background:var(--tint);color:var(--violet);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
+.sub.done .ok{display:block}
+.foot2{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:#B8B2DC}
+
+.web{display:grid;grid-template-columns:1.6fr 1fr;gap:0;border-radius:28px;overflow:hidden;margin-bottom:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.wl{background:#fff;color:var(--ink);padding:32px;display:flex;flex-direction:column;gap:12px}
+.wtag{font-size:12px;font-weight:600;color:var(--magenta)}
+.wt{font-family:Montserrat,'PingFang TC',sans-serif;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+.wl ul{margin:0;padding-left:18px;color:var(--slate);font-size:14px}
+.wacts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.wbtn{border:0;border-radius:14px;padding:14px 26px;font:inherit;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#6340EE,#A621B2,#E95533,#A621B2,#6340EE);background-size:300% 100%;animation:ctaFlow 5s linear infinite,ctaPulse 2.4s ease-in-out infinite;transition:transform .2s}
+.wbtn:hover{transform:translateY(-2px) scale(1.03)}
+.wnote{font-size:12px;color:var(--muted)}
+#webOk{display:none}.web.done #webOk{display:block}.web.done .wacts{display:none}
+.wr{background:linear-gradient(160deg,#6340EE,#A621B2);padding:32px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:#fff}
+.wr .mono{color:#E6DFFC}
+.wbig{font-family:Montserrat,sans-serif;font-size:clamp(28px,3.4vw,40px)}
+.wdots{display:flex;gap:8px;margin-top:12px}.wdots i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)}
+.subs.one{grid-template-columns:1fr}
+.nc{text-decoration:none}
+
+/* ===== full-bleed layout ===== */
+.wrap{max-width:none!important;padding:0 0 0!important}
+.wrap>section{padding-left:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2));padding-right:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2))}
+.wrap>section.hero{padding-left:0;padding-right:0;padding-top:0!important}
+.hb{margin:0!important;border-radius:0!important;min-height:min(92vh,820px);display:flex;flex-direction:column;justify-content:center;padding:96px clamp(16px,5vw,64px) 72px!important}
+.hero>*:not(.hb){padding-left:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2));padding-right:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2))}
+.wrap>section:nth-of-type(even):not(.cover){background:#fff}
+.wrap>section{padding-top:72px;padding-bottom:72px}
+.cover{margin:0!important}
+.cover .in{max-width:1280px}
+.topbar .in{max-width:none!important;padding-left:clamp(16px,5vw,64px)!important;padding-right:clamp(16px,5vw,64px)!important}
+
+.after{padding-left:clamp(56px,7%,96px)!important}
+
+.big{gap:clamp(12px,3vw,32px)!important;align-items:flex-start!important;flex-wrap:wrap}
+.bs{display:flex;flex-direction:column;gap:4px}
+.bs small{font-size:14px;font-weight:500;color:var(--slate);font-family:Inter,'PingFang TC',sans-serif}
+.bs.from .v{color:var(--muted);text-decoration:line-through;text-decoration-thickness:3px}
+.bs.to .v{color:var(--violet)}
+.big .arr{color:var(--muted);font-size:32px;line-height:48px}
+.lead2{font-size:16px;line-height:1.75;color:var(--ink);max-width:640px;margin:0 0 4px}
+.lead2 b{color:var(--violet)}
+
+.hero>.compare{padding:0!important;margin-left:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2));margin-right:max(clamp(16px,5vw,64px),calc((100vw - 1280px)/2));width:auto}
+.compare .pane{box-sizing:border-box}
+.big{margin:40px 0 20px!important}
+.bs small{font-size:13px!important;margin-top:8px}
+.lead2{font-size:15px!important;line-height:2!important;color:var(--slate)!important;margin:0 0 12px!important}
+.lead2 b{white-space:nowrap}
+.hero>.hint{margin-bottom:16px}
+.feat .f .hint{display:block;font-size:13px;line-height:1.8;margin-top:6px}
+.feat .f b{margin-bottom:2px}
+
+.val{text-align:center;padding:56px 0 8px}
+.vt{font-size:clamp(28px,4vw,44px);line-height:1.3}
+.vt span{margin:0 .25em;display:inline-block}
+.vt .from{color:var(--muted);text-decoration:line-through;text-decoration-thickness:3px}
+.vt .to{color:var(--violet)}
+.vs{font-size:15px;color:var(--slate);margin:12px 0 32px;line-height:1.8}
+.vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
+.vc{background:#fff;border-radius:24px;box-shadow:0 8px 32px rgba(99,64,238,.12);padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .25s}
+.vc:hover{transform:translateY(-4px)}
+.vc .gi{width:52px;height:52px;margin-bottom:4px}
+.vn{font-family:Montserrat,'PingFang TC',sans-serif;font-weight:700;font-size:clamp(28px,3vw,38px);line-height:1.1;background:linear-gradient(90deg,#6340EE,#A621B2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vn small{font-size:.6em}
+.vc b{font-size:15px}
+.vc span{font-size:13px;color:var(--slate);line-height:1.7}
+.vhint{font-size:13px;color:var(--slate);margin:36px 0 12px}
+@media(max-width:720px){.vcards{grid-template-columns:1fr}}
+@media(max-width:860px){.hb{min-height:auto;padding:72px 16px 48px!important}.wrap>section{padding-top:48px;padding-bottom:48px}}
+@media(max-width:860px){.web{grid-template-columns:1fr}.wr{order:-1;padding:24px}}
+@media(max-width:860px){.next3,.subs{grid-template-columns:1fr}.sform{flex-direction:column}}
+@media(max-width:860px){.result2{grid-template-columns:1fr}.indbox{grid-template-columns:1fr}.indicon svg{width:88px;height:88px}.flowd{padding-bottom:0;margin-bottom:20px}.tip{display:none}}
+@media(max-width:860px){
+
+.feat{grid-template-columns:1fr 1fr}.hb h1{font-size:32px}.hb .pill{display:none}.side{width:40px;height:40px}
+.car{padding:16px 6%}.car .task{flex-basis:88%}.flowd{flex-wrap:nowrap}
+.pains,.blocks,.levels{grid-template-columns:1fr}.labinfo{grid-template-columns:repeat(2,1fr)}.after .kpis{grid-template-columns:repeat(2,1fr)}.big .v{font-size:36px}.row{flex-direction:column}.row .lab{flex:none}}
+</style></head><body>
+
+<div class="topbar"><div class="in"><span class="mono">DGR Quick 系列 · 中階</span><div class="track"><div class="fill" id="pbar"></div></div><span class="pts" id="pts">0 / 4 Task · 0 點</span></div></div>
+
+<div class="wrap">
+
+<!-- 1 HERO -->
+<section class="hero" style="padding-top:8px">
+ <div class="hb">
+  <div class="blob" style="width:240px;height:120px;background:#fff;left:-40px;top:40px"></div>
+  <div class="blob" style="width:260px;height:140px;background:#fff;right:-60px;top:20px"></div>
+  <span class="pill" style="left:6%;top:56%;rotate:-8deg">#客服聲量</span>
+  <span class="pill" style="left:14%;top:74%;rotate:6deg;animation-delay:1s">#情緒分析</span>
+  <span class="pill" style="right:8%;top:50%;rotate:8deg;animation-delay:.5s">#Skill</span>
+  <span class="pill" style="right:15%;top:70%;rotate:-6deg;animation-delay:1.5s">#自動化週報</span>
+  <svg class="orb" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="36" cy="36" rx="12" ry="30" fill="none" stroke="#fff" stroke-width="3"/><circle cx="36" cy="36" r="4" fill="#fff"/></svg>
+  <div class="mono" style="position:relative;color:var(--ink)">DGR QUICK 系列 · CASE 02</div>
+  <h1 class="display">客服週報 Agent</h1>
+  <p class="sub hsub">每週 200 則客訴，5 分鐘變成各部門都看得懂的週報。<br>25 分鐘，親手做出每週自動寄到信箱的 AI 分析師。</p>
+  <div class="acts"><button class="btn btn-grad" id="goLab">開始實作 →</button><button class="btn btn-ghost" id="goRes">▶ 先看成果</button></div>
+ </div>
+ <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6340EE"/><stop offset="1" stop-color="#A621B2"/></linearGradient><radialGradient id="hr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B69DF6"/><stop offset=".55" stop-color="#7272EE"/><stop offset="1" stop-color="#6340EE"/></radialGradient></defs></svg>
+ <div class="val">
+  <h2 class="display vt">從<span class="from">整整半天</span>到<span class="to">5 分鐘</span></h2>
+  <p class="vs">每週一不用再逐筆看客訴，把整理交給 Agent。</p>
+  <div class="vcards">
+   <div class="vc"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><rect x="30" y="8" width="26" height="26" rx="7" fill="url(#gv)"/><rect x="8" y="20" width="40" height="36" rx="8" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><g fill="#fff"><rect x="14" y="40" width="6" height="10" rx="2"/><rect x="24" y="32" width="6" height="18" rx="2"/><rect x="34" y="36" width="6" height="14" rx="2"/></g></svg><div class="vn">98<small>%</small></div><b>時間省下</b><span>半天的整理，縮短成 5 分鐘</span></div>
+   <div class="vc"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="42" cy="20" r="14" fill="url(#gv)"/><path d="M10 50h36l-5-7V31a13 13 0 0 0-26 0v12z" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><circle cx="28" cy="55" r="5" fill="url(#gv)"/><rect x="26" y="26" width="4" height="11" rx="2" fill="#fff"/><circle cx="28" cy="41" r="2" fill="#fff"/></svg><div class="vn">置頂</div><b>急件自動置頂</b><span>燙傷客訴不會再被淹沒</span></div>
+   <div class="vc"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="46" cy="18" r="11" fill="url(#gv)"/><rect x="6" y="18" width="46" height="34" rx="8" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><path d="M10 24l19 13 19-13" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><div class="vn">週一 9 點</div><b>自動寄到信箱</b><span>不用記得，也不用按按鈕</span></div>
+  </div>
+  <p class="vhint">↔ 拖動圓點，看整理前後的差別</p>
+ </div>
+ <div class="compare" id="cmp">
+  <div class="pane before"><table class="xl"><colgroup><col style="width:28px"><col style="width:22%"><col style="width:17%"><col style="width:10%"><col style="width:18%"><col></colgroup><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr class="hd"><td class="rn">1</td><td>ticket_id</td><td>date</td><td>channel</td><td>sku</td><td>content</td></tr><tr><td class="rn">2</td><td>CS-270111-0018</td><td>2027-01-11</td><td>LINE</td><td>WD-CL480-BL</td><td>瓶口邊緣有點滲水…</td></tr><tr><td class="rn">3</td><td>CS-270111-0022</td><td>2027-01-11</td><td>LINE</td><td>WD-FJ300-IV</td><td>燜粥燜不太熟…</td></tr><tr><td class="rn">4</td><td>CS-270112-0031</td><td>2027-01-12</td><td>電話</td><td>WD-TB500-BK</td><td>TB500蓋子轉緊還是漏…</td></tr><tr><td class="rn">5</td><td>CS-270112-0034</td><td>2027-01-12</td><td>門市</td><td>WD-TB750-GN</td><td>下單五天了還沒出貨…</td></tr><tr><td class="rn">6</td><td>CS-270113-0182</td><td>2027-01-13</td><td>LINE</td><td>WD-FJ500-BR</td><td>熱湯直接噴出來…</td></tr><tr class="more"><td class="rn">⋮</td><td colspan="5">… 還有 198 列，以前每週一要一筆一筆看完</td></tr></tbody></table></div>
+  <div class="pane after" id="after"><div class="rp">
+ <div class="g alert"><div class="mono">P0 安全急件</div><div class="bigv">2 件</div><div class="sm">燙傷 · 24 小時內通報品管＋法務</div></div>
+ <div class="g"><div class="mono">產品警示</div><div class="bigv">新款保溫瓶</div><div class="sm">漏水 12 件 · 黑白兩色合併</div></div>
+ <div class="g hide-s"><div class="mono">情緒</div><div style="display:flex;align-items:center;gap:8px"><svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#E95533" stroke-width="8" stroke-linecap="round" stroke-dasharray="67 163" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">41%</text></svg><div class="sm">負面佔比<br>正面 21%</div></div></div>
+ <div class="g span2"><div class="mono">哪些問題變多了</div><div class="bars">
+  <div><span style="width:64px">漏水密封</span><i class="hot" style="width:60%"></i>12 ↑10</div>
+  <div><span style="width:64px">物流配送</span><i class="hot" style="width:56%"></i>28 ↑11</div>
+  <div><span style="width:64px">保溫效能</span><i style="width:40%"></i>26 ↓2</div>
+  <div><span style="width:64px">配件零件</span><i style="width:30%"></i>18 ±0</div></div></div>
+ <div class="g"><div class="mono">推薦者</div><div class="bigv">2 位</div><div class="sm">VIP 長篇好評，可邀請授權</div></div>
+ <div class="g span2 hide-s" style="grid-column:1/-1"><div class="mono">本週行動</div><div class="acts"><span>品管｜抽驗新款保溫瓶密封圈</span><span>營運｜聯繫延遲訂單</span><span>行銷｜邀請 VIP 授權好評</span><span>客服｜統一漏水回覆話術</span></div></div>
+</div></div>
+ <div class="handle" id="hdl"></div>
+  <span class="lbl" style="left:12px;top:auto;bottom:12px">人工整理前</span><span class="lbl" style="right:12px;background:linear-gradient(90deg,#6340EE,#A621B2)">Agent 產出後</span>
+  <input type="range" min="4" max="96" value="6" id="rng" aria-label="拖動比較">
+ </div>
+ <p class="next">↓ 往下看看，這些場景你一定不陌生</p>
+</section>
+
+<!-- 2 PAINS -->
+<section>
+ <div class="sec-head"><span class="n">1</span><h2>每週一的客服整理，你也這樣嗎？</h2></div>
+ <p class="hint" style="margin:-4px 0 20px">這不是你不夠努力，是資料真的太多了。</p>
+ <div class="pains">
+  <div class="card pain"><svg class="gicon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6340EE"/><stop offset="1" stop-color="#A621B2"/></linearGradient><filter id="gb"><feGaussianBlur stdDeviation=".4"/></filter></defs><rect x="18" y="6" width="38" height="44" rx="8" fill="url(#gv)"/><rect x="8" y="14" width="38" height="44" rx="8" fill="rgba(182,157,246,.55)" stroke="rgba(255,255,255,.8)"/><g fill="#fff" opacity=".95"><rect x="14" y="24" width="26" height="4" rx="2"/><rect x="14" y="32" width="20" height="4" rx="2"/><rect x="14" y="40" width="24" height="4" rx="2"/></g></svg><div class="mono">PAIN 01</div><h3>資料太多看不完</h3><p class="hint">每週幾百筆客服紀錄，<br>根本看不完，只能挑著看。</p><button class="btn me" aria-pressed="false" data-emo="😩"><span class="emo">😩</span>我也是</button></div>
+  <div class="card pain"><svg class="gicon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="22" r="16" fill="url(#gv)"/><path d="M10 50h40l-6-8V30a14 14 0 0 0-28 0v12z" fill="rgba(182,157,246,.55)" stroke="rgba(255,255,255,.8)"/><circle cx="30" cy="54" r="5" fill="url(#gv)"/><rect x="28" y="24" width="4" height="12" rx="2" fill="#fff"/><circle cx="30" cy="41" r="2.2" fill="#fff"/></svg><div class="mono">PAIN 02</div><h3>急件被淹沒</h3><p class="hint">燙傷客訴混在一般詢問裡，<br>三天後才發現。</p><button class="btn me" aria-pressed="false" data-emo="😱"><span class="emo">😱</span>我也是</button></div>
+  <div class="card pain"><svg class="gicon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="42" cy="22" r="10" fill="url(#gv)"/><path d="M28 56a14 14 0 0 1 28 0z" fill="url(#gv)"/><circle cx="24" cy="26" r="11" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.8)"/><path d="M6 58a18 18 0 0 1 36 0z" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.8)"/></svg><div class="mono">PAIN 03</div><h3>每個部門要的不一樣</h3><p class="hint">品管要型號、行銷要好評，<br>物流要延遲件數。</p><button class="btn me" aria-pressed="false" data-emo="😵‍💫"><span class="emo">😵‍💫</span>我也是</button></div>
+ </div>
+</section>
+
+<!-- 3 RESULT -->
+<section>
+ <div class="sec-head"><span class="n">2</span><h2 id="result">Agent 的價值：200 則客訴，讓你一張圖看出該先處理什麼！</h2></div>
+ <div class="card">
+  <p class="hint" style="margin-top:0">AWS Quick 自動把客服留言整理成熱度圖，一眼看出問題集中在哪、顧客真正需要什麼！</p>
+  <div class="result2"><div class="heat" id="heat"></div>
+  <div class="detail" id="detail"><span class="hint">👈 點點看顏色最深的那一格</span></div></div>
+ </div>
+</section>
+
+<!-- 4 BLOCKS -->
+<section>
+ <div class="sec-head"><span class="n">3</span><h2>拆解：三個功能組合拳！做出你的客服週報 Agent</h2></div>
+ <div class="blocks">
+  <button class="card block" data-k="skill" aria-expanded="false"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="34" height="44" rx="8" fill="url(#gv)"/><rect x="10" y="14" width="34" height="44" rx="8" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><g fill="#fff"><rect x="16" y="24" width="20" height="4" rx="2"/><rect x="16" y="32" width="14" height="4" rx="2"/></g><circle cx="44" cy="48" r="9" fill="url(#gv)"/><path d="M40 48l3 3 6-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Skill</h3><p class="hint" style="margin:0">把資深同事腦中的判斷標準存下來，<br>誰來用、哪一週用，結果都一樣</p></button>
+  <button class="card block" data-k="agent" aria-expanded="false"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="8" width="34" height="26" rx="8" fill="url(#gv)"/><path d="M6 24a8 8 0 0 1 8-8h26a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H22l-10 8v-8h0a8 8 0 0 1-6-8z" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><g fill="#fff"><circle cx="18" cy="32" r="3"/><circle cx="27" cy="32" r="3"/><circle cx="36" cy="32" r="3"/></g></svg><h3>Agent</h3><p class="hint" style="margin:0">有專業角色的 AI 分析師，<br>照規則讀資料、算數字、寫建議</p></button>
+  <button class="card block" data-k="flow" aria-expanded="false"><svg class="gi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="40" cy="22" r="16" fill="url(#gv)"/><circle cx="28" cy="36" r="22" fill="rgba(182,157,246,.6)" stroke="rgba(255,255,255,.85)"/><path d="M28 24v12l8 5" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>Flow</h3><p class="hint" style="margin:0">設定好時間就自動執行，<br>每週一早上週報就在信箱裡</p></button>
+ </div>
+  
+ <div class="flowd" id="flowd">
+  <div tabindex="0" class="fn" data-k="csv" aria-pressed="false"><span class="mono">INPUT</span><b>客服 CSV</b>本週 + 上週<span class="tip" role="tooltip"><b>輸入：每週的客服紀錄</b><ul><li>從客服系統匯出 CSV</li><li>本週與上週各一份</li></ul></span></div><span class="fa">→</span>
+  <div tabindex="0" class="fn" data-k="skill" aria-pressed="false"><span class="mono">SKILL</span><b>套用規則</b>分類・情緒・急件<span class="tip" role="tooltip"><b>Skill 存的是「判斷規則」</b><ul><li>客訴分成固定 11 類</li><li>已受傷才算 P0</li><li>同款不同顏色合併計算</li></ul></span></div><span class="fa">→</span>
+  <div tabindex="0" class="fn" data-k="agent" aria-pressed="false"><span class="mono">AGENT</span><b>分析與建議</b>算數字・寫行動<span class="tip" role="tooltip"><b>Agent 負責分析</b><ul><li>數字由程式精確計算</li><li>建議寫清楚誰、做什麼</li><li>附上原始留言當依據</li></ul></span></div><span class="fa">→</span>
+  <div tabindex="0" class="fn" data-k="flow" aria-pressed="false"><span class="mono">FLOW</span><b>每週一 09:00</b>自動觸發<span class="tip" role="tooltip"><b>Flow 負責「時間」</b><ul><li>每週一 09:00 自動執行</li><li>不需要有人記得去按</li></ul></span></div><span class="fa">→</span>
+  <div class="fend"><div tabindex="0" class="fn" data-k="mail" aria-pressed="false"><b>週報寄到信箱</b>各部門一起看<span class="tip" role="tooltip"><b>輸出：視覺化週報</b><ul><li>信件主旨直接寫出最大警示</li><li>各部門看自己那一段</li></ul></span></div><div tabindex="0" class="fn alert" data-k="p0" aria-pressed="false"><b style="color:var(--magenta)">有 P0？急件通報</b>品管＋法務<span class="tip" role="tooltip"><b>條件分支：有急件才寄</b><ul><li>只有真的有人受傷才通報</li><li>提醒品管和法務 24 小時內處理</li></ul></span></div></div>
+ </div>
+ <div class="card blockinfo" id="binfo" hidden></div>
+</section>
+
+<!-- 5 LAB -->
+<section>
+ <div class="sec-head"><span class="n">4</span><h2 id="lab">實作 Lab：跟著 5 個步驟，25 分鐘親手做出來</h2></div>
+ <div class="labinfo">
+  <div><span class="mono">時間</span><b>約 25 分鐘</b></div>
+  <div><span class="mono">難度</span><b>中階</b></div>
+  <div><span class="mono">準備</span><b>Quick 帳號、Gmail</b></div>
+  <div><span class="mono">完成後擁有</span><b>Skill + Agent + Flow</b></div>
+ </div>
+ <div class="lab-top"><div class="track"><div class="fill" id="pbar2"></div></div><span class="pts" id="pts2">0 / 4 Task</span></div>
+ <div class="carwrap"><button class="side l" id="prev" aria-label="上一個 Task">‹</button><div class="car" id="tasks"></div><button class="side r" id="next" aria-label="下一個 Task">›</button></div>
+ <div class="dots" id="dots"></div>
+</section>
+
+<!-- 6 QUIZ -->
+<section id="quizSec" data-feature="quiz" hidden style="display:none">
+ <div class="sec-head"><span class="n">5</span><h2>換你來定規則：你的專業判斷，就是 Skill</h2></div>
+ <p class="hint" style="margin-top:-4px">AI 再聰明，也需要有人告訴它「怎樣才算急件」。<br>每答對一題，你就幫團隊多寫好一條能重複使用的規則。</p>
+ <div id="quiz"></div>
+ <div class="card qdone" id="qdone" hidden><b>你剛寫好 <span id="qn">0</span> 條規則</b><p class="hint">這就是 Skill：把「只有你知道的判斷」變成「誰用都一樣的標準」。<br>回到 Task 1，把你們公司自己的規則也加進指令。</p><button class="btn btn-primary" id="toT1">把我的規則加進 Skill →</button></div>
+</section>
+
+<!-- 7 YOUR PRODUCT -->
+<section>
+ <div class="sec-head"><span class="n">5</span><h2>應用：換成你的產品，只要改三個地方</h2></div>
+ <div class="card">
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6340EE"/><stop offset="1" stop-color="#A621B2"/></linearGradient></defs></svg><div class="indbox"><div class="indicon" id="indIcon"></div><div><div class="chips" id="chips"></div>
+  <table><thead><tr><th style="width:24%">項目</th><th>保溫瓶（本教案）</th><th id="indHead">你的產業</th></tr></thead><tbody id="ind"></tbody></table>
+  </div></div><p class="hint" style="margin-bottom:0">選一個產業看看：只要改紫色這三項，週報格式、分部門建議和 Flow 都能直接沿用。</p>
+ </div>
+</section>
+
+<!-- 8 CTA -->
+<section>
+ <div class="card cta">
+  <div class="mono">YOUR TURN</div>
+  <h2 class="display" style="font-size:31px;margin:8px 0 12px">下週一的客服週報，交給你的 AI 分析師</h2>
+  <p class="hint">下載模擬資料，跟著 Lab 做一次。<br>25 分鐘後，你就有一個每週自動上班的 AI 分析師。</p>
+  <button class="btn btn-primary" id="dl" style="font-size:16px;padding:12px 24px">下載模擬資料，立即開始 →</button>
+  <div class="levels">
+   <div class="lv"><div class="mono">Bronze · 15 點</div><b>做出一份週報</b><p class="hint" style="margin:4px 0 0">完成 Task 1–3</p></div>
+   <div class="lv"><div class="mono">Silver · 再加 10 點</div><b>新增一個議題</b><p class="hint" style="margin:4px 0 0">例如「送禮包裝」</p></div>
+   <div class="lv"><div class="mono">Gold · 證書</div><b>換成自己的產品</b><p class="hint" style="margin:4px 0 0">完成 Task 4，投稿到教案庫</p></div>
+  </div>
+ </div>
+ <p class="hint" style="text-align:center;margin-top:24px">本教案使用模擬資料，品牌「暖日 WarmDay」為虛構。</p>
+</section>
+<section class="cover" id="cover"><div class="in">
+ <div class="mono">KEEP LEARNING TOGETHER</div>
+ <h2 class="display">一個人學很慢，一起學很快</h2>
+ <p class="lead">每月一場線上 Webinar，和零售、行銷同業一起，<br>在雲端學會三個 AWS Quick 的實戰應用。</p>
+
+ <div class="web">
+  <div class="wl">
+   <span class="wtag">首要推薦 · 免費線上 Webinar</span>
+   <b class="wt">每月 3 個 Quick 案例，<br>一起現場做一次</b>
+   <ul><li>講師帶做，卡住當場有人解答</li><li>每場最後 10 分鐘 Office Hour，問你自己的工作情境</li><li>出席累積點數，可兌換證書與小禮物</li></ul>
+   <div class="wacts"><button class="wbtn" id="webBtn">立即報名下一場 Webinar →</button><span class="wnote">免費參加 · 線上 Zoom</span></div>
+   <div class="ok" id="webOk">✓ 已登記！開放報名時，第一個寄信通知你</div>
+  </div>
+  <div class="wr"><div class="mono">下一場</div><b class="wbig">2027 / 1 月</b><span>3 個案例 · 60 分鐘</span><div class="wdots"><i></i><i></i><i></i></div></div>
+ </div>
+
+ <div class="subs one">
+  <div class="sub" id="subA">
+   <span class="tagline">AWS QUICK 案例週報 · 每月 3 封</span>
+   <b class="t">沒空參加？案例直接寄到你的信箱</b>
+   <ul><li>每封一個案例，附可直接複製的指令</li><li>附模擬資料與 3 分鐘看完的圖文步驟</li><li>錯過 Webinar 也跟得上</li></ul>
+   <span class="proof">隨時可以取消訂閱</span>
+   <div class="sform"><input type="email" placeholder="輸入你的工作信箱" aria-label="工作信箱"><button class="sbtn" data-ok="訂閱成功！下一個案例會寄到你的信箱">免費訂閱 →</button></div>
+   <div class="ok"></div>
+  </div>
+ </div>
+
+ <div class="mono" style="margin-top:40px">案例庫</div>
+ <h3 style="margin:6px 0 16px;font-size:20px">繼續看其他案例</h3>
+ <div class="next3">
+  <a class="nc" href="#" onclick="return false"><span class="lvl">初階 · 15 分鐘</span><b>品牌語氣文案 Skill</b><p>一份活動資訊，<br>自動寫出 FB、IG、LINE、EDM 四種版本。</p><span class="go">閱讀案例 →</span></a>
+  <a class="nc" href="#" onclick="return false"><span class="lvl">中階 · 20 分鐘</span><b>新品上架助理 Agent</b><p>丟一份規格書，<br>商品說明、FAQ、門市話術一次到位。</p><span class="go">閱讀案例 →</span></a>
+  <a class="nc" href="#" onclick="return false"><span class="lvl">進階 · 25 分鐘</span><b>沉睡會員喚回 Flow</b><p>每週自動找出 90 天沒回購的會員，<br>寫好 LINE 文案等你審核。</p><span class="go">閱讀案例 →</span></a>
+ </div>
+<div class="foot2"><span>DGR Quick 系列 · CASE 02 客服週報 Agent</span><span>有問題？每場 Webinar 後都有 10 分鐘 Office Hour</span></div>
+</div></section>
+<section style="display:none">
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var state = { done: {}, pts: 0, quiz: {} };
+function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},1600); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function refresh(){
+  var n = Object.keys(state.done).filter(function(k){return state.done[k];}).length;
+  document.getElementById('pbar').style.width = (n/4*100)+'%';
+  document.getElementById('pts').textContent = n+' / 4 Task · '+state.pts+' 點';
+  var p2=document.getElementById('pbar2'); if(p2){ p2.style.width=(n/4*100)+'%'; document.getElementById('pts2').textContent=n+' / 4 Task · '+state.pts+' 點'; }
+  Array.prototype.forEach.call(document.querySelectorAll('.dot'), function(d,i){ d.classList.toggle('ok', !!state.done['t'+i] && !d.classList.contains('on')); });
+}
+function addPts(v){ state.pts += v; refresh(); }
+
+/* 1 compare slider */
+(function(){
+  var r=document.getElementById('rng'), a=document.getElementById('after'), h=document.getElementById('hdl');
+  function set(){ a.style.clipPath='inset(0 0 0 '+r.value+'%)'; h.style.left=r.value+'%'; }
+  r.addEventListener('input', set); set();
+})();
+
+/* 2 pains */
+Array.prototype.forEach.call(document.querySelectorAll('.me'), function(b){
+  b.addEventListener('click', function(){
+    var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed', on);
+    b.lastChild.textContent = on ? '我也是！' : '我也是';
+    if(on) toast('你不是一個人！這正是今天要一起解決的'+' '+b.getAttribute('data-emo'));
+  });
+});
+
+/* 3 heatmap */
+var HEAT = {
+  rows: [['新款保溫瓶 500ml',''],['隨行杯 480ml',''],['燜燒罐 500ml',''],['吸管杯 600ml','']],
+  cols: ['漏水／密封','物流配送','保溫效能','異味／清潔'],
+  v: [[12,3,1,1],[3,4,2,1],[0,3,4,1],[1,2,0,3]],
+  need: {
+    '0-0':'新款蓋子密封有問題，顧客要換貨，也想知道舊款能不能繼續用',
+    '0-1':'送禮時間緊，想知道確切到貨日','0-2':'想確認保溫多久才算正常','0-3':'新品的味道怎麼去除',
+    '1-0':'想知道是否鎖法錯誤，需要正確使用說明','1-1':'超商取貨延遲，希望主動通知進度','1-2':'冬天保溫時間變短，想了解原因','1-3':'咖啡殘味洗不掉，想要清潔建議',
+    '2-1':'物流顯示送達卻沒收到，要求查件','2-2':'燜粥不熟，需要正確的預熱方法','2-3':'裝湯後蓋子有味道，想知道能否單買密封圈',
+    '3-0':'吸管口滴水，想知道零件能否更換','3-1':'想改配送地址','3-3':'吸管難清潔，想加購清潔刷'
+  },
+  q: {
+    '0-0':[['VIP','LINE','TB500 從瓶蓋縫滲水，筆電差點泡水，很生氣'],['新客','電話','TB500 蓋子轉緊還是漏，包包全濕，才買一週'],['回購','官網','剛收到的白色款也會漏，跟黑色一樣']],
+    '0-1':[['新客','LINE','說好隔日到，結果第四天才到'],['回購','電話','下單五天了還沒出貨']],
+    '0-2':[['新客','電商評論','早上裝熱水，下午只剩溫的']],
+    '0-3':[['新客','LINE','新買的有塑膠味，洗了兩次還在']],
+    '1-0':[['回購','門市','瓶口邊緣有點滲水，不確定是不是我沒鎖緊'],['新客','LINE','倒放時會有一點點水漏出來']],
+    '1-1':[['新客','LINE','超商取貨一直沒到店'],['回購','官網','下單五天了還沒出貨']],
+    '1-2':[['回購','電話','保溫時間跟說明寫的差有點多']],
+    '1-3':[['新客','LINE','杯蓋卡咖啡味，洗不太掉']],
+    '2-1':[['回購','電話','物流顯示送達但我沒收到']],
+    '2-2':[['新客','LINE','燜粥燜不太熟，溫度掉得有點快'],['回購','電商評論','中午打開只剩微溫']],
+    '2-3':[['新客','官網','裝過湯之後蓋子一直有味道']],
+    '3-0':[['新客','LINE','吸管口偶爾會滴水']],
+    '3-1':[['回購','LINE','可以改配送地址嗎']],
+    '3-3':[['新客','電商評論','吸管不好清，常卡咖啡渣'],['回購','LINE','吸管內側有黑點，要怎麼洗']]
+  }
+};
+(function(){
+  var el=document.getElementById('heat'), html='<div></div>';
+  HEAT.cols.forEach(function(c){ html+='<div class="h">'+esc(c)+'</div>'; });
+  HEAT.rows.forEach(function(r,i){
+    html+='<div class="r">'+esc(r[0])+'</div>';
+    HEAT.cols.forEach(function(c,j){
+      var v=HEAT.v[i][j], hot=v>=5, a=(0.08+0.6*v/12).toFixed(2);
+      html+='<button class="cell'+(hot?' hot':'')+'" data-k="'+i+'-'+j+'" aria-pressed="false" '+(v?'':'disabled ')+'style="'+(hot?'':'background:rgba(99,64,238,'+a+')')+'">'+v+'</button>';
+    });
+  });
+  el.innerHTML=html;
+  el.addEventListener('click', function(e){
+    var b=e.target.closest('.cell'); if(!b||b.disabled) return;
+    Array.prototype.forEach.call(el.querySelectorAll('.cell'), function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var key=b.getAttribute('data-k'), k=key.split('-'), i=+k[0], j=+k[1], v=HEAT.v[i][j], qs=HEAT.q[key]||[];
+    var d='<b>'+esc(HEAT.rows[i][0])+' × '+esc(HEAT.cols[j])+'：'+v+' 件</b>'+(v>=5?' <span class="tag tag-a">達警示門檻</span>':'');
+    if(HEAT.need[key]) d+='<div class="need"><b>顧客需求</b><span>'+esc(HEAT.need[key])+'</span></div>';
+    d+=qs.map(function(q){return '<div class="msg"><span class="av">'+esc(q[0].slice(0,2))+'</span><div class="bub">「'+esc(q[2])+'」<span class="meta">'+esc(q[0])+' · '+esc(q[1])+'</span></div></div>';}).join('');
+    document.getElementById('detail').innerHTML=d;
+  });
+})();
+
+/* 4 blocks */
+var BLK = {
+  csv: '<b>輸入：每週的客服紀錄</b><ul class="hint"><li>從客服系統匯出 CSV 檔</li><li>包含日期、管道、產品和留言內容</li></ul>',
+  mail: '<b>輸出：一份視覺化週報</b><ul class="hint"><li>主旨直接寫出最重要的警示</li><li>急件、熱度圖、處理優先順序、各部門建議一次看完</li></ul>',
+  p0: '<b>條件分支：有安全急件才寄</b><ul class="hint"><li>只有已發生的燙傷、噴出才算 P0</li><li>列出案件編號、型號，24 小時內處理</li></ul>',
+  skill: '<b>Skill 存的是「規則」</b><ul class="hint"><li>議題只用 11 類，週與週才能比較</li><li>情緒 −3 到 +3；已受傷才算 P0</li><li>同款不同顏色合併計算</li><li>判斷不了就標「需人工複核」</li></ul>',
+  agent: '<b>Agent 是有專業角色的分析師</b><ul class="hint"><li>角色：資深客服數據分析師</li><li>先用程式算數字，再寫結論</li><li>每條建議都寫清楚誰、做什麼、何時完成</li><li>不直接回覆顧客、不顯示個資</li></ul>',
+  flow: '<b>Flow 負責「時間」和「送達」</b><ul class="hint"><li>每週一 09:00 自動執行</li><li>產出週報，寄到指定信箱</li><li>有 P0 時另外寄一封急件通報</li></ul>'
+};
+Array.prototype.forEach.call(document.querySelectorAll('.block'), function(b){
+  b.addEventListener('click', function(){
+    var k=b.getAttribute('data-k'), info=document.getElementById('binfo'), open=b.getAttribute('aria-expanded')==='true';
+    Array.prototype.forEach.call(document.querySelectorAll('.block'), function(x){x.setAttribute('aria-expanded','false');});
+    if(open){ info.hidden=true; return; }
+    b.setAttribute('aria-expanded','true'); info.innerHTML=BLK[k]; info.hidden=false;
+  });
+});
+
+/* 5 lab tasks */
+var TASKS = [
+ {id:'t0', t:'Task 0｜下載模擬資料', m:'2 分鐘', goal:'下載練習用的兩週客服紀錄（都是模擬資料，可以放心使用）。', cmd:null, dl:true,
+  expect:'拿到兩個檔案：第 1 週 180 筆、第 2 週 203 筆，各有 10 個欄位。',
+  check:'打開第 2 週的檔案，確認有 203 筆資料', sol:'點上方兩個按鈕各下載一次，用 Excel 或 Numbers 就能打開。'},
+ {id:'t1', t:'Task 1｜建立 Skill：把判斷規則寫下來', m:'7 分鐘', goal:'把資深客服主管的判斷標準，存成一份誰都能套用的規則。',
+  cmd:'幫我建立一個 Skill，名稱「客服聲量情緒週報」。\n規則：議題只用這 11 類：漏水／密封、保溫效能、異味／清潔、外觀瑕疵、配件／零件、刻字客製、物流配送、售後保固、價格促銷、安全疑慮、正面讚美。\n情緒分 −3 到 +3；已經發生燙傷或噴出列為 P0，只是詢問材質列為 P1；\n同型號不同顏色合併計算；判斷不了的標記「需人工複核」。\n輸出 DGR 風格的視覺化週報。',
+  expect:'AWS Quick 會整理出一份 Skill 預覽，確認內容後按「儲存」。', check:'在 Skills 列表看到「客服聲量情緒週報」', sol:'如果 AWS Quick 問你「要用什麼話啟動」或「需要哪些資料」，回答「產出客服週報」和「客服 CSV 檔案」就可以。'},
+ {id:'t2', t:'Task 2｜建立 Agent：給它角色和規則', m:'5 分鐘', goal:'建立一位會照著 Skill 規則工作的 AI 分析師。',
+  cmd:'幫我建立一個 Agent「客服週報分析師」，\n使用「客服聲量情緒週報」Skill。先用程式算數字再寫結論，\n每條建議都要寫出「誰、做什麼、什麼時候」並附上案件編號，不直接回覆顧客。',
+  expect:'AWS Quick 會提出一份 Agent 草稿，確認後建立並發佈。', check:'在對話框輸入 @，可以看到「客服週報分析師」', sol:'剛建好時是草稿，記得按「發佈」，它才會出現在 @ 清單裡。'},
+ {id:'t3', t:'Task 3｜產出週報', m:'5 分鐘', goal:'上傳兩週資料，請 Agent 交出第一份視覺化週報。',
+  cmd:'@客服週報分析師 分析第 2 週資料並和第 1 週比較，產出週報',
+  expect:'週報會標出安全急件、新款保溫瓶漏水警示、物流延遲變多，以及 2 位 VIP 推薦者。', check:'對答案：安全急件 2 件、新款保溫瓶漏水 12 件、物流從 17 件增加到 28 件', sol:'數字對不上？檢查兩件事：同款不同顏色有沒有合併，詢問塑化劑有沒有被誤列成急件。'},
+ {id:'t4', t:'Task 4｜設定 Flow：每週一自動寄出', m:'6 分鐘', goal:'讓週報每週一自動出現在信箱，不用再手動執行。',
+  cmd:'幫我建立一個 Flow：每週一 09:00 讀取最新的客服 CSV，\n用客服週報分析師產出週報並寄到我的 Gmail；有 P0 時另外寄一封急件通報。',
+  expect:'AWS Quick 建好 Flow 後，會請你連接 Gmail。', check:'按「立即執行」，收件匣出現「【暖日客服週報】」的信', sol:'建議先寄給自己測試，確認沒問題再加上同事的信箱。'}
+];
+(function(){
+  var el=document.getElementById('tasks');
+  el.innerHTML = TASKS.map(function(t,i){
+    return '<div class="card task" id="'+t.id+'">'+
+      '<div class="task-h"><span class="num">0'+(i+1)+'</span><span class="time">'+t.m+' · '+(i+1)+' / '+TASKS.length+'</span></div><h3 style="margin:8px 0 0;font-size:20px">'+esc(t.t.split('｜')[1])+'</h3>'+
+      '<div class="row"><span class="lab">目標</span><span>'+esc(t.goal)+'</span></div>'+
+      (t.dl? '<div class="row"><span class="lab">下載</span><div class="dlrow"><a class="btn btn-primary" href="warmday_cs_2027W02.csv" download>↓ 第 2 週（203 筆）</a><a class="btn" href="warmday_cs_2027W01.csv" download>↓ 第 1 週（180 筆）</a></div></div>' : '')+(t.cmd? '<div class="row"><span class="lab">複製指令</span><div class="code"><button class="copy" data-i="'+i+'">複製</button>'+esc(t.cmd)+'</div></div>' : '')+
+      '<div class="row"><span class="lab">預期結果</span><span class="hint">'+esc(t.expect)+'</span></div>'+
+      '<label class="check"><input type="checkbox" data-id="'+t.id+'"> 檢查進度：'+esc(t.check)+'</label>'+
+      '<details class="sol"><summary>卡住了？看解答</summary><div class="shot">'+esc(t.sol)+'<br><span class="mono">15 秒示範 GIF 位置</span></div></details>'+
+    '</div>';
+  }).join('');
+  el.addEventListener('click', function(e){
+    var c=e.target.closest('.copy'); if(!c) return;
+    var txt=TASKS[+c.getAttribute('data-i')].cmd;
+    function ok(){ c.textContent='已複製'; toast('指令已複製，貼到 AWS Quick 對話框就能開始'); setTimeout(function(){c.textContent='複製';},1500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok, fallback); } else { fallback(); }
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(err){toast('請手動選取複製');} ta.remove(); }
+  });
+  el.addEventListener('change', function(e){
+    var cb=e.target; if(!cb.matches('input[type=checkbox]')) return;
+    var id=cb.getAttribute('data-id'); if(id==='t0'){ document.getElementById(id).classList.toggle('done',cb.checked); return; }
+    var was=!!state.done[id]; state.done[id]=cb.checked;
+    document.getElementById(id).classList.toggle('done',cb.checked);
+    if(cb.checked && !was){ addPts(5); toast('完成一關！+5 點'); } else if(!cb.checked && was){ addPts(-5); } else { refresh(); }
+  });
+})();
+
+/* carousel */
+(function(){
+  var car=document.getElementById('tasks'), cards=car.querySelectorAll('.task'), dots=document.getElementById('dots'), cur=0;
+  var pv=document.getElementById('prev'), nx=document.getElementById('next');
+  dots.innerHTML=Array.prototype.map.call(cards,function(c,i){return '<button class="dot" data-i="'+i+'" aria-label="Task '+i+'"></button>';}).join('');
+  function mark(i){ cur=i; Array.prototype.forEach.call(cards,function(c,j){c.classList.toggle('cur',j===i);});
+    Array.prototype.forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);});
+    pv.disabled=i===0; nx.disabled=i===cards.length-1; refresh(); }
+  function go(i){ i=Math.max(0,Math.min(cards.length-1,i)); var c=cards[i];
+    car.scrollTo({left:c.offsetLeft-(car.clientWidth-c.clientWidth)/2,behavior:'smooth'}); mark(i); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.intersectionRatio>.6) mark(Array.prototype.indexOf.call(cards,e.target)); }); },{root:car,threshold:[.6]});
+    Array.prototype.forEach.call(cards,function(c){io.observe(c);});
+  }
+  pv.addEventListener('click',function(){go(cur-1);});
+  nx.addEventListener('click',function(){go(cur+1);});
+  dots.addEventListener('click',function(e){var d=e.target.closest('.dot'); if(d) go(+d.getAttribute('data-i'));});
+  car.addEventListener('change',function(e){ if(e.target.checked && cur<cards.length-1) setTimeout(function(){go(cur+1);},600); });
+  window.__goTask=go; mark(0);
+})();
+/* 6 quiz */
+var QUIZ = [
+ {q:'顧客問：「吸管有沒有塑化劑檢驗報告？」這件該列為？', o:['P0 安全急件','P1 安全疑問','P3 觀察'], a:1,
+  why:'沒有人受傷，只是在詢問。如果連詢問都發急件，主管很快就會忽略所有通報。', rule:'沒有人受傷、只是詢問材質 → 列 P1，由品管準備標準回覆'},
+ {q:'「保溫真好，放一天後還燙到不能喝🙃」該怎麼處理？', o:['正面讚美 +2','保溫效能 −1','標記需人工複核'], a:2,
+  why:'這句可能是反諷，也可能真的燙口。AI 不確定的就交給人判斷，比硬猜更可靠。', rule:'反諷、只有表情符號、判斷不了的 → 標記需人工複核，不硬分類'},
+ {q:'新款保溫瓶黑色 3 件漏水、白色 3 件漏水，警示門檻是 5 件，要發警示嗎？', o:['不用，各只有 3 件','要，合計 6 件'], a:1,
+  why:'同一款瓶蓋、同一種密封圈，只是顏色不同。分開算，真正的問題就被拆散了。', rule:'同款不同顏色合併計算，再判斷是否達警示門檻'}
+];
+(function(){
+  var el=document.getElementById('quiz');
+  el.innerHTML = QUIZ.map(function(x,i){
+    return '<div class="card q-card"><div class="mono">情境 '+(i+1)+' / '+QUIZ.length+'</div><b>'+esc(x.q)+'</b><div class="opts">'+
+      x.o.map(function(o,j){return '<button class="btn opt" data-q="'+i+'" data-j="'+j+'" aria-pressed="false">'+esc(o)+'</button>';}).join('')+
+      '</div><div class="ans" id="ans'+i+'"></div></div>';
+  }).join('');
+  el.addEventListener('click', function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var i=+b.getAttribute('data-q'), j=+b.getAttribute('data-j'), x=QUIZ[i], right=j===x.a;
+    Array.prototype.forEach.call(el.querySelectorAll('.opt[data-q="'+i+'"]'), function(o){o.setAttribute('aria-pressed','false');o.classList.remove('ok','no');});
+    b.setAttribute('aria-pressed','true'); b.classList.add(right?'ok':'no');
+    var html=(right?'<b style="color:var(--violet)">答對了，和資深主管的判斷一樣！</b> ':'<b style="color:var(--magenta)">再想一下：</b> ')+esc(x.why);
+    if(right) html+='<div class="rule"><span class="mono">寫進 SKILL</span><span>'+esc(x.rule)+'</span></div>';
+    document.getElementById('ans'+i).innerHTML=html;
+    if(right && !state.quiz[i]){ state.quiz[i]=true; addPts(2); toast('新增 1 條規則 +2 點'); }
+    var n=Object.keys(state.quiz).length; document.getElementById('qn').textContent=n;
+    if(n===QUIZ.length) document.getElementById('qdone').hidden=false;
+  });
+  document.getElementById('toT1').addEventListener('click',function(){ document.getElementById('lab').scrollIntoView({behavior:'smooth'}); setTimeout(function(){window.__goTask(1);},500); });
+})();
+
+/* 7 industry */
+var INDICON={"保溫瓶": "\u003csvg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003crect x=\"22\" y=\"14\" width=\"22\" height=\"8\" rx=\"3\" fill=\"url(#gv2)\"/>\u003crect x=\"18\" y=\"20\" width=\"30\" height=\"38\" rx=\"10\" fill=\"rgba(182,157,246,.6)\" stroke=\"rgba(255,255,255,.85)\"/>\u003crect x=\"24\" y=\"30\" width=\"6\" height=\"18\" rx=\"3\" fill=\"#fff\"/>\u003c/svg>", "洗髮精": "\u003csvg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003crect x=\"30\" y=\"6\" width=\"14\" height=\"10\" rx=\"3\" fill=\"url(#gv2)\"/>\u003cpath d=\"M40 10h10\" stroke=\"url(#gv2)\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003crect x=\"18\" y=\"16\" width=\"30\" height=\"42\" rx=\"12\" fill=\"rgba(182,157,246,.6)\" stroke=\"rgba(255,255,255,.85)\"/>\u003ccircle cx=\"33\" cy=\"38\" r=\"6\" fill=\"#fff\"/>\u003c/svg>", "餐飲": "\u003csvg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003ccircle cx=\"40\" cy=\"22\" r=\"14\" fill=\"url(#gv2)\"/>\u003cpath d=\"M8 38h48a24 24 0 0 1-48 0z\" fill=\"rgba(182,157,246,.6)\" stroke=\"rgba(255,255,255,.85)\"/>\u003crect x=\"6\" y=\"56\" width=\"52\" height=\"4\" rx=\"2\" fill=\"url(#gv2)\"/>\u003c/svg>", "小家電": "\u003csvg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003ccircle cx=\"44\" cy=\"18\" r=\"12\" fill=\"url(#gv2)\"/>\u003crect x=\"10\" y=\"20\" width=\"40\" height=\"38\" rx=\"10\" fill=\"rgba(182,157,246,.6)\" stroke=\"rgba(255,255,255,.85)\"/>\u003ccircle cx=\"30\" cy=\"40\" r=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\"/>\u003crect x=\"16\" y=\"26\" width=\"8\" height=\"3\" rx=\"1.5\" fill=\"#fff\"/>\u003c/svg>", "服飾": "\u003csvg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\u003ccircle cx=\"32\" cy=\"16\" r=\"10\" fill=\"url(#gv2)\"/>\u003cpath d=\"M14 18l10-6h16l10 6 8 12-8 4v24H14V34l-8-4z\" fill=\"rgba(182,157,246,.6)\" stroke=\"rgba(255,255,255,.85)\"/>\u003c/svg>"};
+var IND = {
+  '洗髮精':{topic:'香味、出油、掉髮、包裝漏液、訂閱配送', p0:'頭皮過敏紅腫、使用後掉髮嚴重', sku:'控油洗髮精 500ml、1000ml 合併'},
+  '餐飲':{topic:'餐點口味、等待時間、服務態度、外送延遲、衛生', p0:'食物中毒、異物（玻璃、金屬）', sku:'同一門市的各時段合併'},
+  '小家電':{topic:'故障、噪音、操作教學、保固維修、配件', p0:'過熱冒煙、漏電、起火', sku:'同款氣炸鍋不同顏色合併'},
+  '服飾':{topic:'尺寸、色差、材質、退換貨、物流', p0:'皮膚過敏、配件刮傷', sku:'同款不同尺寸、顏色合併'}
+};
+var BASE = [['議題分類','漏水、保溫、異味、物流等 11 類','topic',true],['P0 急件定義','燙傷、熱湯噴出、蓋子突然彈開','p0',true],['同款合併計算','新款保溫瓶黑、白兩色合併','sku',true],['情緒 −3～+3','沿用','',false],['分部門建議格式','沿用','',false],['Flow 排程與寄信','沿用','',false]];
+(function(){
+  var ch=document.getElementById('chips'), keys=Object.keys(IND);
+  ch.innerHTML = keys.map(function(k,i){return '<button class="chip" data-k="'+esc(k)+'" aria-pressed="'+(i===0)+'">'+INDICON[k]+esc(k)+'</button>';}).join('');
+  function draw(k){
+    document.getElementById('indIcon').innerHTML=INDICON[k]+'<b>'+esc(k)+'</b>'; document.getElementById('indHead').textContent=k;
+    document.getElementById('ind').innerHTML = BASE.map(function(r){
+      var you = r[3] ? '<span class="chg">'+esc(IND[k][r[2]])+'</span>' : '<span class="same">沿用</span>';
+      return '<tr><td>'+esc(r[0])+'</td><td class="'+(r[3]?'':'same')+'">'+esc(r[1])+'</td><td>'+you+'</td></tr>';
+    }).join('');
+  }
+  ch.addEventListener('click', function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    Array.prototype.forEach.call(ch.querySelectorAll('.chip'), function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); draw(b.getAttribute('data-k'));
+  });
+  draw(keys[0]);
+})();
+
+document.getElementById('goLab').addEventListener('click',function(){document.getElementById('lab').scrollIntoView({behavior:'smooth'});});
+document.getElementById('goRes').addEventListener('click',function(){document.getElementById('result').scrollIntoView({behavior:'smooth'});});
+/* 8 cta */
+document.getElementById('dl').addEventListener('click', function(){ document.getElementById('tasks').scrollIntoView({behavior:'smooth',block:'center'}); window.__goTask(0); });
+
+/* back cover */
+Array.prototype.forEach.call(document.querySelectorAll('.nc'),function(b){b.addEventListener('click',function(){toast('案例庫上線後即可閱讀');});});
+document.getElementById('webBtn').addEventListener('click',function(){document.querySelector('.web').classList.add('done');addPts(5);toast('已登記 Webinar +5 點');});
+Array.prototype.forEach.call(document.querySelectorAll('.cover .sub'),function(box){
+  var inp=box.querySelector('input'), btn=box.querySelector('.sbtn'), ok=box.querySelector('.ok');
+  if(!inp||!btn) return;
+  function go(){ var v=inp.value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast('請輸入正確的信箱'); inp.focus(); return; }
+    ok.textContent='✓ '+btn.getAttribute('data-ok'); box.classList.add('done'); addPts(3); toast('訂閱成功 +3 點'); }
+  btn.addEventListener('click',go); inp.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+});
+refresh();
+</script>
+</body></html>
